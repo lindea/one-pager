@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kontakt — Arild | Konsulent webutvikling</title>
+
+  <!-- Klassisk, ryddig styling -->
+  <style>
+    :root{
+      --bg: #f7f6f3;
+      --card: #ffffff;
+      --accent: #1f3b5a;
+      --muted: #6b6b6b;
+      --border: #e6e3dd;
+      --radius: 14px;
+      --maxw: 720px;
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      background: linear-gradient(180deg, var(--bg), #fbfaf8);
+      color: #111;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .wrap{
+      min-height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:48px 18px;
+      box-sizing:border-box;
+    }
+
+    .card{
+      background:var(--card);
+      max-width:var(--maxw);
+      width:100%;
+      border-radius:var(--radius);
+      box-shadow: 0 8px 30px rgba(32,40,50,0.08);
+      border: 1px solid var(--border);
+      padding:36px;
+      box-sizing:border-box;
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      margin-bottom:18px;
+    }
+
+    .initial{
+      width:76px;
+      height:76px;
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#e9eef6,#f4f7fb);
+      color:var(--accent);
+      font-weight:700;
+      font-size:28px;
+      border:1px solid #e1e7f0;
+      font-family: Georgia, "Times New Roman", Times, serif;
+    }
+
+    h1{
+      margin:0;
+      font-size:20px;
+      letter-spacing:0.2px;
+      color:var(--accent);
+    }
+
+    p.role{
+      margin:4px 0 0 0;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .contact{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      margin-top:22px;
+    }
+
+    .item{
+      background: #fbfbfb;
+      border-radius:10px;
+      padding:14px;
+      border:1px solid #f0efec;
+    }
+
+    .label{
+      font-size:12px;
+      color:#8a8a8a;
+      margin:0 0 6px 0;
+      font-weight:600;
+      text-transform:uppercase;
+      letter-spacing:0.8px;
+    }
+
+    .value{
+      margin:0;
+      font-size:15px;
+      color:#111;
+      word-break:break-word;
+    }
+
+    .value a{
+      color:var(--accent);
+      text-decoration:none;
+    }
+
+    .value a:hover{ text-decoration:underline; }
+
+    .full{
+      grid-column:1 / -1;
+      display:flex;
+      justify-content:flex-end;
+      margin-top:18px;
+    }
+
+    .cta{
+      background:transparent;
+      border:1px solid var(--accent);
+      color:var(--accent);
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:600;
+      text-decoration:none;
+      font-size:14px;
+    }
+
+    .cta:hover{
+      background:var(--accent);
+      color:#fff;
+    }
+
+    footer{
+      margin-top:24px;
+      font-size:12px;
+      color:var(--muted);
+      text-align:center;
+    }
+
+    @media (max-width:560px){
+      .contact{ grid-template-columns:1fr; }
+      .full{ justify-content:center; }
+      header{ gap:12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="card" role="main" aria-labelledby="page-title">
+      <header>
+        <div class="initial" aria-hidden="true">A</div>
+        <div>
+          <h1 id="page-title">Arild Lindeflaten — Konsulent innen webutvikling</h1>
+          <p class="role">Nettsider · Nettbutikker · Ryddig, tradisjonell tilnærming</p>
+        </div>
+      </header>
+
+      <section class="contact" aria-label="Kontaktinformasjon">
+        <div class="item">
+          <p class="label">Telefon</p>
+          <p class="value"><a href="tel:+47-XXXXXXXX">+47 986 68 598</a></p>
+        </div>
+
+        <div class="item">
+          <p class="label">E-post</p>
+          <p class="value"><a href="mailto:utvikling@lindeflaten.com">utvikling@lindeflaten.com</a></p>
+        </div>
+
+        <div class="item">
+          <p class="label">Nettside</p>
+          <p class="value"><a href="https://lindeflaten.com" target="_blank" rel="noopener">https://lindeflaten.com</a></p>
+        </div>
+
+        <div class="item">
+          <p class="label">LinkedIn</p>
+          <p class="value"><a href="https://www.linkedin.com/in/arildlindeflaten" target="_blank" rel="noopener">linkedin.com/in/arildlindeflaten</a></p>
+        </div>
+
+        <div class="item full" style="align-items:center;">
+          <a class="cta" href="mailto:utvikling@lindeflaten.com">Send e-post</a>
+        </div>
+      </section>
+
+      <footer>
+        © <span id="year"></span> Arild Lindeflaten — Konsulenttjenester innen webutvikling. Enkel, sikker og tradisjonell.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // Sett aktuelt år automatisk
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
